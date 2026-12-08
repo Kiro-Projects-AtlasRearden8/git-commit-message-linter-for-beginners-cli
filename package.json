@@ -1,0 +1,22 @@
+{
+  "name": "git-commit-message-linter-for-beginners-cli",
+  "version": "1.0.0",
+  "description": "A beginner-friendly CLI tool that checks git commit messages for vagueness and explains why they're hard to understand",
+  "main": "index.js",
+  "bin": {
+    "git-lint-commit": "./index.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "git",
+    "commit",
+    "linter",
+    "beginner",
+    "cli"
+  ],
+  "author": "Asdale Dynamics, LLC",
+  "license": "MIT",
+  "type": "commonjs"
+}

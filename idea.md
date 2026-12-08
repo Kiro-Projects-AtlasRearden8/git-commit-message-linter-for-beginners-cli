@@ -1,0 +1,8 @@
+Problem: Developers often write vague commit messages like "fix stuff", "update code", or "minor changes" which make it hard to understand what was actually changed later. For example, a developer might write "fix bug" for a commit that actually fixed a critical security vulnerability in the authentication system - but there's no way to know that from the commit message alone.
+Who: Junior developers, coding bootcamp graduates, and teams without formal git hygiene training who struggle to write descriptive commit messages consistently.
+Today: Teams rely on code reviewers to catch bad commit messages during PR reviews, or they use generic linters that only check length. This is painful because vague messages don't get caught until much later when someone (often the original author) tries to understand what changed months ago.
+Alternatives: 
+1. `commitlint` - requires complex configuration, focuses on conventional commits format rather than message quality, and doesn't explain *why* a message is problematic
+2. `gitlint` - Python-based, requires setup, doesn't provide beginner-friendly explanations or suggestions
+Why this wins: This tool is designed for beginners - it explains in plain English why a commit message is hard to understand, suggests concrete improvements, and requires zero configuration. It checks for specific anti-patterns (vague verbs, missing context, lack of detail) and provides actionable feedback.
+VERDICT: BUILD
