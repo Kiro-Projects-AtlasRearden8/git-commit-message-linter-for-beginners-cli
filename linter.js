@@ -1,0 +1,140 @@
+// Commit message anti-patterns with explanations and suggestions
+const ANTI_PATTERNS = [
+  {
+    pattern: /^fix\s+stuff$/i,
+    reason: "'fix stuff' tells nothing about what was actually fixed",
+    suggestion: "Describe the specific issue: 'fix: prevent form submission with invalid email format'"
+  },
+  {
+    pattern: /^update$/i,
+    reason: "'update' alone doesn't say what was updated",
+    suggestion: "Specify what changed: 'update: add password strength indicator to signup form'"
+  },
+  {
+    pattern: /^minor\s+changes?$/i,
+    reason: "'minor changes' is meaningless - future you won't remember what was minor",
+    suggestion: "List the actual changes: 'refactor: simplify user profile validation logic'"
+  },
+  {
+    pattern: /^fix\s+(bug|bugs)$/i,
+    reason: "Saying 'fixed bug(s)' without details makes debugging history nearly impossible",
+    suggestion: "Describe the bug and fix: 'fix: handle null response from API timeout'"
+  },
+  {
+    pattern: /^refactor$/i,
+    reason: "'refactor' alone doesn't say what was refactored or why",
+    suggestion: "Be specific: 'refactor: extract authentication logic into separate module'"
+  },
+  {
+    pattern: /^cleanup$/i,
+    reason: "'cleanup' is a code smell - it doesn't explain what was cleaned or why it matters",
+    suggestion: "Describe the improvement: 'refactor: remove unused dependencies and optimize imports'"
+  },
+  {
+    pattern: /^test$/i,
+    reason: "'test' doesn't say what was tested",
+    suggestion: "Add context: 'test: add unit tests for password reset functionality'"
+  },
+  {
+    pattern: /^docs$/i,
+    reason: "'docs' doesn't say what documentation was updated",
+    suggestion: "Be specific: 'docs: add API endpoint documentation for user registration'"
+  },
+  {
+    pattern: /^style$/i,
+    reason: "'style' alone doesn't explain the styling changes",
+    suggestion: "Describe the change: 'style: fix indentation and line endings across project'"
+  },
+  {
+    pattern: /^perf$/i,
+    reason: "'perf' alone doesn't say what was optimized or the impact",
+    suggestion: "Add details: 'perf: reduce database query time from 2s to 200ms'"
+  },
+  {
+    pattern: /^build$/i,
+    reason: "'build' doesn't explain what build system or dependency changes",
+    suggestion: "Be specific: 'build: upgrade webpack to v5 and update configuration'"
+  },
+  {
+    pattern: /^ci$/i,
+    reason: "'ci' alone doesn't say what CI changes were made",
+    suggestion: "Describe the changes: 'ci: add automated deployment step for production environment'"
+  },
+  {
+    pattern: /^revert$/i,
+    reason: "'revert' should include what was reverted and why",
+    suggestion: "Include context: 'revert: undo previous commit due to security vulnerability'"
+  },
+  {
+    pattern: /^release$/i,
+    reason: "'release' alone doesn't say which version or what changed",
+    suggestion: "Add version info: 'release: v1.2.0 with new dashboard and analytics'"
+  },
+  {
+    pattern: /^init$/i,
+    reason: "'init' is too generic for initial project setup",
+    suggestion: "Describe what was initialized: 'chore: initialize project with Express and TypeScript'"
+  },
+  {
+    pattern: /^config$/i,
+    reason: "'config' doesn't say what configuration was changed",
+    suggestion: "Be specific: 'chore: add environment variables for database connection'"
+  }
+];
+
+function analyzeCommitMessage(message) {
+  const issues = [];
+
+  // Skip merge commits (usually auto-generated)
+  if (message.startsWith('Merge')) {
+    return issues;
+  }
+
+  // Skip very short messages (likely placeholders)
+  if (message.length < 5) {
+    issues.push({
+      type: 'too-short',
+      reason: "Commit message is too short to be meaningful",
+      suggestion: "Write at least 8-10 words describing what changed and why"
+    });
+    return issues;
+  }
+
+  for (const antiPattern of ANTI_PATTERNS) {
+    if (antiPattern.pattern.test(message)) {
+      issues.push({
+        type: 'anti-pattern',
+        patternMatch: antiPattern.pattern.toString(),
+        reason: antiPattern.reason,
+        suggestion: antiPattern.suggestion
+      });
+    }
+  }
+
+  // Check for excessive length
+  if (message.length > 100) {
+    issues.push({
+      type: 'too-long',
+      reason: "Commit message is too long - hard to read in history",
+      suggestion: "Keep messages under 100 characters. If you need more, use the commit body."
+    });
+  }
+
+  // Check for missing scope
+  if (!/:/.test(message) && !message.match(/^(feat|fix|refactor|style|docs|test|chore|perf|build|ci|revert|release)\b/i)) {
+    if (issues.length === 0) {
+      issues.push({
+        type: 'missing-format',
+        reason: "Commit message doesn't follow a conventional format",
+        suggestion: "Use: 'type: description' format, e.g., 'feat: add user authentication'"
+      });
+    }
+  }
+
+  return issues;
+}
+
+module.exports = {
+  analyzeCommitMessage,
+  ANTI_PATTERNS
+};

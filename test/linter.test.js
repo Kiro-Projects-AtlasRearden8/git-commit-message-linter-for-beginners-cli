@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { analyzeCommitMessage } = require('../index.js');
+const { analyzeCommitMessage } = require('../linter.js');
 
 test('analyzeCommitMessage - vague patterns', () => {
   const testCases = [
@@ -14,7 +14,7 @@ test('analyzeCommitMessage - vague patterns', () => {
     { message: 'docs', expectedIssues: 1 },
     { message: 'fix bug', expectedIssues: 1 },
     { message: 'fix bugs', expectedIssues: 1 },
-    { message: 'update code', expectedIssues: 0 },
+    { message: 'update code', expectedIssues: 1 },
     { message: 'fix: authentication timeout for expired sessions', expectedIssues: 0 },
     { message: 'feat: add dark mode toggle with system preference detection', expectedIssues: 0 },
     { message: 'chore: update Node.js version to 20.x in CI config', expectedIssues: 0 },
